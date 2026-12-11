@@ -1,0 +1,44 @@
+# apltr configuration
+region: uk
+
+destination:
+  root: "D:/Photos/AmazonImport"
+  date_folder_format: "%Y-%m-%d"     # decided: sorts chronologically
+  unsorted_folder: "_Unsorted"
+  allow_synced_destination: false    # project dir is in OneDrive+Dropbox; guard on
+  year_level: true
+
+models:
+  # OPTIONAL. Filing never depends on this: an unseen model gets its own folder
+  # named after itself. Aliases only make folder names prettier.
+  aliases: {}
+
+  # OPTIONAL, REPORTING ONLY. No effect on the folder tree.
+  # Only current phones are mapped: earlier years were pulled over USB long ago and
+  # will never appear in a date window. Any unmapped camera still files correctly,
+  # it just shows as owner "-" in reports.
+  owners:
+    Daniel:
+      - "iPhone 15 Pro"
+    Dawn:
+      - "iPhone 14"
+
+media:
+  include_photos: true
+  include_videos: true
+  include_live_video: true           # Live Photo motion components (child assets)
+  rename_qt_to_mov: true             # Amazon says "qt"; Windows/Lightroom want .MOV
+
+transfer:
+  max_workers: 4
+  requests_per_second: 8.0
+  verify_md5: true
+
+lightroom:
+  # ""        -> Live Photo .MOV sits beside its .heic (default)
+  # "_Motion" -> .MOV goes one level deeper, so importing the date folder in
+  #              Lightroom picks up stills only. Files stay on disk either way.
+  motion_subfolder: ""
+
+timestamps:
+  local_timezone: "Europe/London"

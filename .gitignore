@@ -1,0 +1,14 @@
+.venv/
+.apltr/
+__pycache__/
+*.pyc
+*.har
+*.db
+*.db-wal
+*.db-shm
+har-report.md
+*.apltr.part
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
